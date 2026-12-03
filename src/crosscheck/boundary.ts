@@ -1,0 +1,2 @@
+export const CROSSCHECK_BOUNDARY =
+  'ClearIt compares the figures and wording in the records you selected. A difference can have an ordinary explanation, such as a revision, a partial quantity, a fee, a date that refers to a different event, or a detail one record does not state. Missing information stays separate from a contradiction between stated figures. ClearIt does not decide that anyone did something wrong.';

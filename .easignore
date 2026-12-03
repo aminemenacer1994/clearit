@@ -1,0 +1,58 @@
+# EAS CLI uses this file instead of every .gitignore.
+# Keep the root ignore rules here, then exclude the API and secrets.
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env.*
+!.env.example
+.env*.local
+
+# signing and service credentials
+*.keystore
+credentials.json
+google-services.json
+GoogleService-Info.plist
+**/auth.json
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# The Android app does not compile the Laravel API.
+# backend/.env holds local credentials and must not be uploaded.
+/backend

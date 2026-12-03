@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false" force="true"/>
+        <env name="CLEARIT_LIVE_PROCESSING_ENABLED" value="false" force="true"/>
+        <env name="CLEARIT_SAFEGUARDS_VERIFIED" value="false" force="true"/>
+        <env name="CLEARIT_AI_DRIVER" value="local" force="true"/>
+        <env name="CLEARIT_AI_TRAINING" value="disallow" force="true"/>
+        <env name="CLEARIT_AI_RETENTION" value="none" force="true"/>
+        <env name="CLEARIT_AI_DATA_HANDLING_VERIFIED" value="false" force="true"/>
+        <env name="CLEARIT_AI_API_KEY" value="" force="true"/>
+        <env name="CLEARIT_MONTHLY_EXPLANATION_LIMIT" value="10" force="true"/>
+        <env name="CLEARIT_EXPLANATIONS_PER_MINUTE" value="30" force="true"/>
+        <env name="CLEARIT_AUTH_PER_MINUTE" value="30" force="true"/>
+        <env name="CLEARIT_RETENTION_MINUTES" value="15" force="true"/>
+        <env name="CLEARIT_TIME_BUDGET_SECONDS" value="25" force="true"/>
+        <env name="CLEARIT_REDACT_LOGS" value="true" force="true"/>
+        <env name="CLEARIT_VERIFY_ENABLED" value="false" force="true"/>
+        <env name="CLEARIT_VERIFY_PROVIDER_VALIDATED" value="false" force="true"/>
+        <env name="CLEARIT_VERIFY_SECURITY_VALIDATED" value="false" force="true"/>
+        <env name="CLEARIT_VERIFY_EVIDENCE_VALIDATED" value="false" force="true"/>
+    </php>
+</phpunit>

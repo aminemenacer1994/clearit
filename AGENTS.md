@@ -39,3 +39,34 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Design system
+
+Visual identity is forest green, sage, eucalyptus, mint, and warm neutrals. Tokens live in `src/theme/colors.ts` — import via `@/theme` (`palette`, `lightColors`, `darkColors`, `useTheme()`).
+
+**Primary scale:** `#183D30` deep forest · `#245C48` signature green · `#347D62` emerald · `#568C72` eucalyptus · `#9AC9AD` soft mint · `#C5DDCC` pale sage · `#E4EDE1` light sage · `#EDF4EE` frosted green · `#F5F8F4` mist
+
+**Neutrals:** background `#FAFCF9` · surface `#FFFFFF` · text `#20392C` · muted `#52685B` · border `#DCE4DA` · neutral surface `#F0F2ED`
+
+**Functional (sparingly):** warning `#F7ECD4` / `#765310` · error `#F4E2DE` / `#91432E` · information `#E4EBF2` / `#284B80`
+
+**Dark mode:** background `#101B16` · surface `#182820` · elevated `#203329` · accent surface `#254235` · primary accent `#9AC9AD` · text `#F1F6EF` · muted `#B5C7BB` · border `#35463B` (functional colours have dark equivalents in `darkColors`).
+
+**Rules:** no random category colours, rainbow feature icons, gradients, or glassmorphism; no green text on green backgrounds; use `AppText` `warning` / `error` / `info` for semantic text; never convey meaning through colour alone.
+
+## Intent-led UX
+
+Four human intentions frame the product — they are not four separate apps:
+
+1. **Can I get out?** (`exit`) — Journey at `/journeys/exit` (aggregates Protect, evidence, related tools).
+2. **Is this worth my effort?** (`worth`) — Journey at `/journeys/worth` (aggregates TrueCost, Decision, related tools).
+3. **I'm stuck.** (`unstuck`) — Explain and Simplify (swipe deck), Forms, Ask, Recall.
+4. **What do I do now?** (`next`) — Reply, reminders, Case, Daily Clear.
+
+Typed model lives in `src/intent/` (`UserIntentionId`, `resolveIntentActions`, persistence in `src/intent/persistence.ts`). UI: `UserIntentionPicker`, `IntentionActionPanel`, Home grid in `HomeIntentGrid`.
+
+**Entry points:** pick an intention on Home, open Capture with a document, or describe a situation as text. During capture review and on the read deck, intention is **optional** and changeable. Document wording may **suggest** actions — label those separately from the user’s chosen intention (`IntentionActionPanel`).
+
+**Do not** force all four questions on every document. Filter actions with existing card text patterns (`src/intent/toolPatterns.ts`, shared with `relevantToolsForCards`). Reuse contextual tools and swipe semantics; do not add parallel AI engines.
+
+**Paywalls:** keep `releaseFlags.userFacingPaywalls` and `userFacingSubscriptionPrompts` off unless product explicitly re-enables them.
